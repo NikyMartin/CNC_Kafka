@@ -117,6 +117,6 @@ Setting up Crosswork Network Controller to stream over Kafka consists of followi
 - Move on and submit 
 - Check the collection job till it gets to a Successful state. This will grant your Kafka and Crosswork Network Controller are correct and working
 
-Optionally (if mTLSU has been selected) use the kafka_consumer_client.sh script passing docker host IP and test as topic name
+Users can also use the kafka_consumer_client.sh script passing docker host IP and test as topic name. Althought designed to via secure connection, it can also be used when Crosswork Network Controller is integrated with Kafka using unsecure connection.
 
 Above steps might slightly change depending on the Crosswork Network Controller release. More details are documented in the Admin Guide availeble online: https://www.cisco.com/c/en/us/support/cloud-systems-management/aptive-network-automation/products-maintenance-guides-list.html
