@@ -1,0 +1,25 @@
+name: secure-kafka
+
+services:
+  kafka:
+    image: kafka-dev:4.4.0
+    container_name: secure-kafka
+    hostname: secure-kafka
+    restart: unless-stopped
+    ports:
+      - "9092:9092"
+      - "9093:9093"
+    volumes:
+      - kafka-data:/var/lib/kafka/data
+      - ./server.properties:/etc/kafka/server.properties:ro
+      - ./container-start.sh:/etc/kafka/container-start.sh:ro
+      - ./broker.keystore.jks:/etc/kafka/secrets/broker.keystore.jks:ro
+      - ./server.truststore.jks:/etc/kafka/secrets/server.truststore.jks:ro
+    environment:
+      KAFKA_CLUSTER_ID: ${KAFKA_CLUSTER_ID}
+    entrypoint: ["/bin/bash", "/etc/kafka/container-start.sh"]
+
+volumes:
+  kafka-data:
+    name: secure-kafka-2-data
+    external: true
